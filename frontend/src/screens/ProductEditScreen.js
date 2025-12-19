@@ -69,15 +69,15 @@ export default function ProductEditScreen() {
             try {
                 dispatch({ type: 'FETCH_REQUEST' });
                 const { data } = await axios.get(`/api/products/${productId}`);
-                setName(data.name);
-                setSlug(data.slug);
-                setPrice(data.price);
-                setImage(data.image);
-                setImages(data.images);
-                setCategory(data.category);
-                setCountInStock(data.countInStock);
-                setBrand(data.brand);
-                setDescription(data.description);
+                setName(data.name || '');
+                setSlug(data.slug || '');
+                setPrice(data.price || '');
+                setImage(data.image || '');
+                setImages(data.images || []);
+                setCategory(data.category || '');
+                setCountInStock(data.countInStock || '');
+                setBrand(data.brand || '');
+                setDescription(data.description || '');
                 dispatch({ type: 'FETCH_SUCCESS' });
             } catch (err) {
                 dispatch({
@@ -91,6 +91,10 @@ export default function ProductEditScreen() {
 
     const submitHandler = async (e) => {
         e.preventDefault();
+        if (!image) {
+            toast.error('Please upload an image.');
+            return;
+        }
         try {
             dispatch({ type: 'UPDATE_REQUEST' });
             await axios.put(`/api/products/${productId}`,
@@ -199,8 +203,8 @@ export default function ProductEditScreen() {
                         <Form.Label>Image File</Form.Label>
                         <Form.Control
                             value={image}
-                            onChange={(e) => setImage(e.target.value)}
                             required
+                            readOnly
                         />
                     </Form.Group>
                     <Form.Group className="mb-3" controlId="imageFile">
@@ -212,8 +216,8 @@ export default function ProductEditScreen() {
                         <Form.Label>Additional Image</Form.Label>
                         {images.length === 0 && <MessageBox>No image</MessageBox>}
                         <ListGroup variant="flush">
-                            {images.map((x) => (
-                                <ListGroup.Item key={x}>
+                            {images.map((x, index) => (
+                                <ListGroup.Item key={index}>
                                     {x}
                                     <Button variant="light" onClick={() => deleteFileHandler(x)}>
                                         <i className="fa fa-times-circle"></i>

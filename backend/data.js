@@ -14,6 +14,28 @@ const data = {
             password: bcrypt.hashSync('123456'),
             isAdmin: false,
         },
+        {
+            name: 'Seller 1',
+            email: 'seller1@example.com',
+            password: bcrypt.hashSync('123456'),
+            isSeller: true,
+            seller: {
+                name: 'Seller 1 Shop',
+                logo: '/images/logo1.png',
+                description: 'Seller 1 description'
+            }
+        },
+        {
+            name: 'Seller 2',
+            email: 'seller2@example.com',
+            password: bcrypt.hashSync('123456'),
+            isSeller: true,
+            seller: {
+                name: 'Seller 2 Shop',
+                logo: '/images/logo2.png',
+                description: 'Seller 2 description'
+            }
+        },
     ],
     products: [
         {

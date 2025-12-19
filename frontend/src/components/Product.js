@@ -27,10 +27,10 @@ const Product = (props) => {
             return;
         }
 
-        if (cart.cartItems.length > 0 && data.seller._id !== cart.cartItems[0].seller._id) {
+        if (cart.cartItems.length > 0 && data.seller && cart.cartItems[0].seller && data.seller._id !== cart.cartItems[0].seller._id) {
             ctxDispatch({
                 type: 'CART_ADD_ITEM_FAIL',
-                payload: `Can't Add To Cart ${data.name}. Buy only from ${cart.cartItems[0].seller.seller.name} in this order`,
+                payload: `Can't Add To Cart. Buy only from a single seller at a time.`,
             });
             return;
         }
@@ -53,9 +53,11 @@ const Product = (props) => {
                         <Card.Text>${product.price}</Card.Text>
                     </Col>
                     <Col>
-                        <Link to={`/seller/${product.seller._id}`}>
-                            {product.seller.seller.name}
-                        </Link>
+                        {product.seller && product.seller.seller && (
+                            <Link to={`/seller/${product.seller._id}`}>
+                                {product.seller.seller.name}
+                            </Link>
+                        )}
                     </Col>
                 </Row>
                 {product.countInStock === 0 ? (
