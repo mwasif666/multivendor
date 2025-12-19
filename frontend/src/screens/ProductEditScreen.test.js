@@ -80,4 +80,19 @@ describe('ProductEditScreen', () => {
       expect.any(Object)
     );
   });
+
+  it('should not update product if image is empty', async () => {
+    // Mock axios.get to return a product with an empty image
+    axios.get.mockResolvedValue({ data: { ...product, image: '' } });
+
+    renderComponent();
+    await waitFor(() => expect(axios.get).toHaveBeenCalledTimes(1));
+
+    const updateButton = screen.getByRole('button', { name: /Update/i });
+    fireEvent.click(updateButton);
+
+    await waitFor(() => {
+        expect(axios.put).not.toHaveBeenCalled();
+    });
+  });
 });
